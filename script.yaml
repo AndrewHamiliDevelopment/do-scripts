@@ -1,8 +1,8 @@
 #cloud-config
 runcmd:
   # 1. Update package list and install zstd
-  - apt-get update -y
-  - apt-get install -y zstd
+  - apt update -y
+  - apt install -y zstd
   
   # 2. Download and run the official Ollama installer
   - curl -fsSL https://ollama.com/install.sh | bash
