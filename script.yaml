@@ -9,9 +9,12 @@ runcmd:
   
   # 3. Ensure the service has fully initialized
   - sleep 5
+
+  # 4. Install volta
+  - curl https://get.volta.sh | bash
   
-  # 4. Pull the Qwen model in the background
-  - nohup ollama pull qwen3.6:35b > /var/log/ollama_pull.log 2>&1 &
+  # 5. Pull the Qwen model in the background
+  - ollama pull qwen3.6:35b
   
-  # 5. Drop a completion marker file
+  # 6. Drop a completion marker file
   - touch /root/setup_started.txt
