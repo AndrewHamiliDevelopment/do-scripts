@@ -6,9 +6,9 @@ echo "Waiting for apt lock..."
 while fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1; do sleep 2; done
 
 # 2. Update packages and install zstd safely
-apt-get update
-apt-get upgrade -y
-apt-get install -y zstd curl
+apt update
+apt upgrade -y
+apt install -y zstd curl
 
 # 3. Install Ollama using the official installer
 curl -fsSL https://ollama.com/install.sh | sh
