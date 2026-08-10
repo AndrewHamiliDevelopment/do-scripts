@@ -11,7 +11,7 @@ apt-get upgrade -y
 apt-get install -y zstd curl
 
 # 3. Install Ollama using the official installer
-curl -fsSL https://ollama.com | sh
+curl -fsSL https://ollama.com/install.sh | sh
 
 # 4. Wait until the Ollama background daemon is completely ready
 echo "Waiting for Ollama daemon to wake up..."
