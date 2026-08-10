@@ -1,20 +1,3 @@
 #cloud-config
 runcmd:
-  # 1. Update package list and install zstd
-  - apt update -y
-  - apt install -y zstd
-  
-  # 2. Download and run the official Ollama installer
-  - curl -fsSL https://ollama.com/install.sh | bash
-  
-  # 3. Ensure the service has fully initialized
-  - sleep 5
-
-  # 4. Install volta
-  - curl https://get.volta.sh | bash
-  
-  # 5. Pull the Qwen model in the background
-  - ollama pull qwen3.6:35b
-  
-  # 6. Drop a completion marker file
-  - touch /root/setup_started.txt
+  - curl -sSL https://raw.githubusercontent.com/AndrewHamiliDevelopment/do-scripts/refs/heads/main/ollama-qwen3.6.sh -o /tmp/setup.sh && bash /tmp/setup.sh
